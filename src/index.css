@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm Cream Palette (inspired by reference site) */
+  --color-cream: #FAF5E4;
+  --color-cream-dark: #F0E8D0;
+  --color-ink: #1A1714;
+  --color-ink-light: #3D3530;
+  --color-accent: #C44534;
+  --color-accent-hover: #A83828;
+  --color-accent-light: #E8B4AE;
+  --color-muted: #8A7E76;
+  --color-border: rgba(26, 23, 20, 0.1);
+
+  /* Keep a subtle data-teal accent for chart elements */
+  --color-data-teal: #1B7A6E;
+  --color-data-blue: #2A4A7F;
+}
+
+:root {
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Bebas Neue for display headings */
+h1, h2, h3 {
+  font-family: 'Bebas Neue', 'Inter', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Warm glassmorphism panel for cards */
+.glass-panel {
+  background: rgba(250, 245, 228, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(26, 23, 20, 0.08);
+  box-shadow: 0 4px 24px rgba(26, 23, 20, 0.06);
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent-light);
+  border-radius: 3px;
+}
