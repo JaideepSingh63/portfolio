@@ -25,7 +25,7 @@ export const projects: Project[] = [
       'Mapped top 10 most dangerous intersections.',
       'Correlated speeding with fatal outcomes.'
     ],
-    //githubUrl: 'https://github.com/jaideepsingh/car-crash-analysis',
+    imageUrl: '/projects/car-crash.png',
     linkedinUrl: 'https://www.linkedin.com/posts/jaideep-singh-s7_excel-datavisualisation-contentcreation-activity-7316907476795150338-f7n0?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEdisNkBAjBjHGe0QKDiRd8b5StoOhv8tvA'
   },
   {
@@ -40,6 +40,7 @@ export const projects: Project[] = [
       'Identified 15% high-value "churn-risk" customers.',
       'Increased targeted marketing campaign ROI by 22%.'
     ],
+    imageUrl: '/projects/phonepe.png',
     githubUrl: 'https://github.com/JaideepSingh63/PhonePe_PowerBI_Dashboard',
     linkedinUrl: 'https://www.linkedin.com/posts/jaideep-singh-s7_building-a-phonepe-analytics-dashboard-activity-7405183364569264128-xG8z?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEdisNkBAjBjHGe0QKDiRd8b5StoOhv8tvA'
   },
@@ -55,6 +56,7 @@ export const projects: Project[] = [
       'Analyzed correlations between reels consumption and openness to experience.',
       'Achieved 82% validation accuracy on user-labeled personality datasets.'
     ],
+    imageUrl: '/projects/instaper.png',
     githubUrl: 'https://github.com/JaideepSingh63/InstaPer-AI-Instagram-Personality-Prediction',
     linkedinUrl: 'https://www.linkedin.com/posts/jaideep-singh-s7_machinelearning-datascience-nlp-activity-7408423027354370048-CtRS?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEdisNkBAjBjHGe0QKDiRd8b5StoOhv8tvA'
   },
@@ -65,6 +67,7 @@ export const projects: Project[] = [
     tools: ['Python', 'Streamlit', 'FastAPI', 'OpenRouter API', 'Requests'],
     datasetSize: "Real-time API",
     category: 'LLM',
+    imageUrl: '/projects/fashion-chatbot.png',
     insights: [
       'Developed an AI-powered chatbot using Streamlit and FastAPI.',
       'Integrated OpenRouter API for LLM integration.',

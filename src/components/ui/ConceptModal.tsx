@@ -1,11 +1,24 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Network, BarChart2, PieChart, TrendingUp, ScatterChart } from 'lucide-react';
+import { X, TrendingUp, Network, BarChart2, FlaskConical, Target, CheckCircle2, Lightbulb } from 'lucide-react';
 import type { Concept } from '../../data/concepts';
+import { GlassCard } from './GlassCard';
 
 interface Props {
   concept: Concept | null;
   onClose: () => void;
+}
+
+function getConceptIcon(visualType?: string, size: string = "w-10 h-10") {
+  const iconClass = size;
+  switch (visualType) {
+    case 'line': return <TrendingUp className={iconClass} style={{ color: '#C44534' }} />;
+    case 'scatter': return <BarChart2 className={iconClass} style={{ color: '#1B7A6E' }} />;
+    case 'network': return <Network className={iconClass} style={{ color: '#C44534' }} />;
+    case 'bar': return <BarChart2 className={iconClass} style={{ color: '#1B7A6E' }} />;
+    case 'pie': return <Target className={iconClass} style={{ color: '#C44534' }} />;
+    default: return <FlaskConical className={iconClass} style={{ color: '#8A7E76' }} />;
+  }
 }
 
 export function ConceptModal({ concept, onClose }: Props) {
@@ -18,87 +31,94 @@ export function ConceptModal({ concept, onClose }: Props) {
     return () => { document.body.style.overflow = 'unset'; };
   }, [concept]);
 
-  if (!concept) return null;
-
-  const renderIcon = () => {
-    switch (concept.visualType) {
-      case 'bar': return <BarChart2 className="w-10 h-10" style={{ color: '#C44534' }} />;
-      case 'pie': return <PieChart className="w-10 h-10" style={{ color: '#C44534' }} />;
-      case 'line': return <TrendingUp className="w-10 h-10" style={{ color: '#C44534' }} />;
-      case 'scatter': return <ScatterChart className="w-10 h-10" style={{ color: '#1B7A6E' }} />;
-      case 'network': return <Network className="w-10 h-10" style={{ color: '#1B7A6E' }} />;
-      default: return (
-        <div className="w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold" style={{ background: '#C44534', color: '#FAF5E4', fontFamily: "'Bebas Neue', sans-serif" }}>
-          {concept.word.charAt(0)}
-        </div>
-      );
-    }
-  };
-
   return (
     <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 flex items-center justify-center p-4"
-        style={{ background: 'rgba(26, 23, 20, 0.4)', backdropFilter: 'blur(4px)', zIndex: 100 }}
-        onClick={onClose}
-      >
-        <motion.div
-          initial={{ scale: 0.9, y: 20, opacity: 0 }}
-          animate={{ scale: 1, y: 0, opacity: 1 }}
-          exit={{ scale: 0.9, y: 20, opacity: 0 }}
-          transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="relative w-full max-w-lg overflow-hidden rounded-2xl p-8"
-          style={{
-            background: '#FAF5E4',
-            border: '1px solid rgba(26,23,20,0.12)',
-            boxShadow: '0 24px 60px rgba(26,23,20,0.2)',
-          }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          {/* Terracotta accent bar at top */}
-          <div className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl" style={{ background: '#C44534' }} />
-
-          {/* Close button */}
-          <button
+      {concept && (
+        <>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full transition-colors"
-            style={{ color: '#8A7E76' }}
+            className="fixed inset-0 z-[100] bg-[#1A1714]/60 backdrop-blur-md"
+          />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+            className="fixed inset-4 md:inset-x-0 md:top-[15%] md:bottom-auto md:max-w-3xl md:mx-auto z-[101] overflow-hidden"
           >
-            <X size={20} />
-          </button>
-
-          <div className="flex flex-col gap-6 mt-2">
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-xl" style={{ background: '#F0E8D0', border: '1px solid rgba(26,23,20,0.08)' }}>
-                {renderIcon()}
+            <GlassCard className="h-full md:h-auto overflow-y-auto max-h-[85vh] p-0 border-none shadow-2xl" style={{ background: '#FAF5E4' }}>
+              <div className="sticky top-0 z-10 flex items-center justify-between p-6 border-b border-[rgba(26,23,20,0.05)] bg-[#FAF5E4]/80 backdrop-blur-lg">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 rounded-xl" style={{ background: '#F0E8D0' }}>
+                    {getConceptIcon(concept.visualType, "w-8 h-8")}
+                  </div>
+                  <div>
+                    <span className="text-[10px] tracking-[0.2em] uppercase block mb-1" style={{ color: '#8A7E76', fontFamily: "'Space Mono', monospace" }}>Concept Deep-Dive</span>
+                    <h3 style={{ fontFamily: "'Bebas Neue', sans-serif", color: '#1A1714', fontSize: '1.8rem', letterSpacing: '0.02em', lineHeight: 1 }}>{concept.title}</h3>
+                  </div>
+                </div>
+                <button 
+                  onClick={onClose}
+                  className="p-2 rounded-full hover:bg-black/5 transition-colors"
+                >
+                  <X className="w-6 h-6" style={{ color: '#1A1714' }} />
+                </button>
               </div>
-              <div>
-                <span className="text-xs font-bold tracking-widest uppercase block mb-1" style={{ color: '#C44534', fontFamily: "'Space Mono', monospace" }}>
-                  Concept
-                </span>
-                <h2 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif", color: '#1A1714', letterSpacing: '0.03em' }}>
-                  {concept.title}
-                </h2>
+
+              <div className="p-8 space-y-8">
+                {/* Detailed Description */}
+                <div className="space-y-4">
+                  <p className="text-xl font-medium leading-relaxed italic" style={{ color: '#1A1714' }}>
+                    {concept.explanation}
+                  </p>
+                  {concept.detailedDescription && (
+                    <p className="text-lg leading-relaxed pt-2" style={{ color: '#3D3530' }}>
+                      {concept.detailedDescription}
+                    </p>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  {/* Key Takeaways */}
+                  {concept.keyTakeaways && (
+                    <div className="space-y-4">
+                      <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest" style={{ color: '#C44534', fontFamily: "'Space Mono', monospace" }}>
+                        <CheckCircle2 className="w-4 h-4" /> Key Takeaways
+                      </h4>
+                      <ul className="space-y-3">
+                        {concept.keyTakeaways.map((tk, i) => (
+                          <li key={i} className="flex gap-3 text-sm leading-relaxed" style={{ color: '#3D3530' }}>
+                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: '#C44534' }} />
+                            {tk}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Use Cases */}
+                  {concept.useCases && (
+                    <div className="space-y-4">
+                      <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest" style={{ color: '#1B7A6E', fontFamily: "'Space Mono', monospace" }}>
+                        <Lightbulb className="w-4 h-4" /> Strategic Use Cases
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {concept.useCases.map((uc, i) => (
+                          <div key={i} className="px-3 py-1.5 rounded-lg text-xs" style={{ background: '#F0E8D0', border: '1px solid rgba(27,122,110,0.1)', color: '#1B7A6E' }}>
+                            {uc}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-
-            <p className="leading-relaxed text-lg" style={{ color: '#3D3530' }}>
-              {concept.explanation}
-            </p>
-
-            <button
-              onClick={onClose}
-              className="w-full py-3 px-6 rounded-lg font-semibold tracking-wide transition-all"
-              style={{ background: '#C44534', color: '#FAF5E4', fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.05em', fontSize: '1.1rem' }}
-            >
-              Got It
-            </button>
-          </div>
-        </motion.div>
-      </motion.div>
+            </GlassCard>
+          </motion.div>
+        </>
+      )}
     </AnimatePresence>
   );
 }

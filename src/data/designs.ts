@@ -70,5 +70,35 @@ export const designs: DesignItem[] = [
     description: 'High-impact educational thumbnail for a video explaining the anatomy of the human eye.',
     imageUrl: '/designs/human-eye-thumb.jpg',
     gradient: 'from-orange-600/30 via-transparent to-yellow-400/30'
+  },
+  {
+    id: 'cr-goblinstein-thumb',
+    title: 'Goblinstein Deck Guide',
+    category: 'Thumbnail',
+    tools: ['Photoshop', 'Clash Royale Assets'],
+    colors: ['#4CAF50', '#8BC34A', '#1A1714'],
+    description: 'High-energy gaming thumbnail for Goblinstein deck strategy, featuring custom character compositing.',
+    imageUrl: '/designs/cr-goblinstein.jpg',
+    gradient: 'from-green-600/30 via-transparent to-green-900/40'
+  },
+  {
+    id: 'cr-elixir-golem-thumb',
+    title: 'Evolved Elixir Golem',
+    category: 'Thumbnail',
+    tools: ['Photoshop', 'Digital Painting'],
+    colors: ['#E91E63', '#9C27B0', '#FFFFFF'],
+    description: 'Vibrant and eye-catching thumbnail design for the Elixir Golem evolution update.',
+    imageUrl: '/designs/cr-elixir-golem.jpg',
+    gradient: 'from-pink-500/30 via-transparent to-purple-600/30'
+  },
+  {
+    id: 'cr-suspicious-bush-thumb',
+    title: 'Suspicious Bush Strategy',
+    category: 'Thumbnail',
+    tools: ['Photoshop', 'Color Grading'],
+    colors: ['#2E7D32', '#689F38', '#FFFFFF'],
+    description: 'Creative thumbnail for the "Suspicious Bush" card release, focusing on stealth-themed visuals.',
+    imageUrl: '/designs/cr-suspicious-bush.jpg',
+    gradient: 'from-green-800/30 via-transparent to-lime-500/30'
   }
 ];

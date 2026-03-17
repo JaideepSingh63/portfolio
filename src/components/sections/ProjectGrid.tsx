@@ -45,7 +45,18 @@ export function ProjectGrid() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <GlassCard className="h-full flex flex-col group transition-shadow duration-300 hover:shadow-lg">
+              <GlassCard className="h-full flex flex-col group transition-shadow duration-300 hover:shadow-lg overflow-hidden p-0">
+                {project.imageUrl && (
+                  <div className="relative w-full h-48 overflow-hidden">
+                    <img 
+                      src={project.imageUrl} 
+                      alt={project.title} 
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A1714]/40 to-transparent" />
+                  </div>
+                )}
+                <div className="p-6 flex flex-col flex-grow">
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex items-center gap-3">
                     <div className="p-2 rounded-lg" style={{ background: '#F0E8D0', border: '1px solid rgba(26,23,20,0.08)' }}>
@@ -111,7 +122,8 @@ export function ProjectGrid() {
                     </span>
                   ))}
                 </div>
-              </GlassCard>
+              </div>
+            </GlassCard>
             </motion.div>
           ))}
         </div>

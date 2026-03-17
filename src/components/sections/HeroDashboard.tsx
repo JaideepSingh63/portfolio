@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { FileText } from 'lucide-react';
 import { BackgroundWordMap } from './BackgroundWordMap';
 import type { Concept } from '../../data/concepts';
 
@@ -93,6 +94,29 @@ export function HeroDashboard({ onWordClick }: Props) {
             >
               "I transform data into insights and ideas into visual stories."
             </p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="mt-10"
+            >
+              <a
+                href="/DataScienceCV.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-sm font-bold tracking-widest uppercase transition-all duration-300 hover:scale-105 active:scale-95"
+                style={{
+                  background: '#1A1714',
+                  color: '#F0E8D0',
+                  fontFamily: "'Space Mono', monospace",
+                  boxShadow: '0 8px 24px rgba(26,23,20,0.15)'
+                }}
+              >
+                <FileText className="w-5 h-5" style={{ color: '#C44534' }} />
+                View CV
+              </a>
+            </motion.div>
           </motion.div>
         </div>
 

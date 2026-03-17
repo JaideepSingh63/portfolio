@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Navbar } from './components/ui/Navbar';
 import { HeroDashboard } from './components/sections/HeroDashboard';
+import { About } from './components/sections/About';
 import { SkillsVisualization } from './components/sections/SkillsVisualization';
+import { Certifications } from './components/sections/Certifications';
 import { ProjectGrid } from './components/sections/ProjectGrid';
 import { DataPlayground } from './components/sections/DataPlayground';
 import { DesignGallery } from './components/sections/DesignGallery';
 import { ConceptHub } from './components/sections/ConceptHub';
-import { AboutContact } from './components/sections/AboutContact';
+import { Contact } from './components/sections/Contact';
 import { ConceptModal } from './components/ui/ConceptModal';
 import type { Concept } from './data/concepts';
 
@@ -22,45 +24,54 @@ function App() {
 
   return (
     <div style={{ background: '#FAF5E4', color: '#1A1714', minHeight: '100vh', fontFamily: 'Inter, sans-serif' }}>
-
-      {/* Fixed Navbar at top */}
       <Navbar />
-
-      {/* Modal above everything */}
       <div style={{ position: 'relative', zIndex: 100 }}>
         <ConceptModal concept={selectedConcept} onClose={() => setSelectedConcept(null)} />
       </div>
 
-      {/* Main content */}
       <main style={{ position: 'relative', zIndex: 10 }}>
-
-        {/* Hero section — word map lives inside here as the right column */}
+        {/* 1. Home */}
         <HeroDashboard onWordClick={setSelectedConcept} />
 
-        <div id="skills" style={divStyle(altBg(0.55))}>
+        {/* 2. About */}
+        <div style={divStyle(altBg(0.55))}>
+          <About />
+        </div>
+
+        {/* 3. Skills */}
+        <div id="skills" style={divStyle(sectionBg(0.6))}>
           <SkillsVisualization />
         </div>
 
-        <div id="projects" style={divStyle(sectionBg(0.6))}>
+        {/* 4. Certifications */}
+        <div id="certifications" style={divStyle(altBg(0.6))}>
+          <Certifications />
+        </div>
+
+        {/* 5. Work (Projects) */}
+        <div id="projects" style={divStyle(sectionBg(0.65))}>
           <ProjectGrid />
         </div>
 
-        <div style={divStyle(altBg(0.6))}>
+        {/* 6. Data Playground */}
+        <div style={divStyle(altBg(0.65))}>
           <DataPlayground />
         </div>
 
-        <div id="design" style={divStyle(sectionBg(0.65))}>
+        {/* 7. Design */}
+        <div id="design" style={divStyle(sectionBg(0.7))}>
           <DesignGallery />
         </div>
 
-        <div style={divStyle(altBg(0.65))}>
+        {/* 8. Concept Hub */}
+        <div style={divStyle(altBg(0.7))}>
           <ConceptHub />
         </div>
 
+        {/* 9. Contact */}
         <div style={{ ...divStyle(sectionBg(0.75)), paddingBottom: '5rem' }}>
-          <AboutContact />
+          <Contact />
         </div>
-
       </main>
     </div>
   );
